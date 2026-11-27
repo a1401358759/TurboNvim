@@ -81,6 +81,7 @@ opt.cmdheight = 0
 opt.winblend = 0
 opt.pumblend = 0
 opt.foldmethod = "expr"
+opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
 -- Fix markdown indentation settings
 vim.g.markdown_recommended_style = 0

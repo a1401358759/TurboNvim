@@ -307,12 +307,26 @@ for _, file in ipairs(files) do
 end
 
 -- `load` is a function, so vim.pack does not :packadd. It only installs.
-vim.pack.add(pack_specs, {
+-- vim.pack waits 120s for the whole install (vim._async max_timeout). A cold
+-- install clones every missing repo in that one wait, then deletes unfinished clones.
+local wait = vim.wait
+vim.wait = function(time, callback, interval, fast_only)
+  if time == 120000 then
+    time = 30 * 60 * 1000
+  end
+  return wait(time, callback, interval, fast_only)
+end
+local ok, err = pcall(vim.pack.add, pack_specs, {
   confirm = false,
   load = function(plug)
     paths[plug.spec.name] = plug.path
   end,
 })
+vim.wait = wait
+if not ok then
+  vim.notify(err, vim.log.levels.ERROR)
+  return M
+end
 
 for _, spec in ipairs(ordered) do
   local current = spec

@@ -298,15 +298,16 @@ return {
       local nvim_treesitter = require("nvim-treesitter")
       nvim_treesitter.setup()
 
+      -- The parser library is the .so nvim-treesitter installs. `language.inspect`
+      -- loads the grammar, so it is only worth calling once a parser is missing.
+      local parser_dir = vim.fn.stdpath("data") .. "/site/parser"
       local pattern = {}
       for _, parser in ipairs(opts.ensure_installed) do
-        local has_parser, _ = pcall(vim.treesitter.language.inspect, parser)
-
-        if not has_parser then
+        if vim.uv.fs_stat(parser_dir .. "/" .. parser .. ".so") then
+          vim.list_extend(pattern, vim.treesitter.language.get_filetypes(parser))
+        else
           -- 需要通过系统的包管理器安装 tree-sitter-cli
           nvim_treesitter.install(parser)
-        else
-          vim.list_extend(pattern, vim.treesitter.language.get_filetypes(parser))
         end
       end
 
@@ -317,11 +318,11 @@ return {
         callback = function(ev)
           local max_filesize = 100 * 1024
           local ok, stats = pcall(vim.uv.fs_stat, vim.api.nvim_buf_get_name(ev.buf))
-          if not (ok and stats and stats.size > max_filesize) then
-            vim.treesitter.start()
-            vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-            -- vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          if ok and stats and stats.size > max_filesize then
+            vim.wo.foldexpr = "0"
+            return
           end
+          vim.treesitter.start()
         end,
       })
 

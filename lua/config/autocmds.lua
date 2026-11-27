@@ -30,24 +30,6 @@ vim.api.nvim_create_autocmd({ "VimResized" }, {
   end,
 })
 
--- go to last loc when opening a buffer
-vim.api.nvim_create_autocmd("BufReadPost", {
-  group = augroup("last_loc"),
-  callback = function(event)
-    local exclude = { "gitcommit" }
-    local buf = event.buf
-    if vim.tbl_contains(exclude, vim.bo[buf].filetype) or vim.b[buf].lazyvim_last_loc then
-      return
-    end
-    vim.b[buf].lazyvim_last_loc = true
-    local mark = vim.api.nvim_buf_get_mark(buf, '"')
-    local lcount = vim.api.nvim_buf_line_count(buf)
-    if mark[1] > 0 and mark[1] <= lcount then
-      pcall(vim.api.nvim_win_set_cursor, 0, mark)
-    end
-  end,
-})
-
 -- close some filetypes with <q>
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup("close_with_q"),
@@ -146,15 +128,15 @@ if options.auto_save then
   })
 end
 
--- switch input method
-if options.auto_switch_input then
-  vim.api.nvim_create_autocmd({ "InsertLeave" }, {
-    pattern = { "*" },
+-- switch input method. fcitx5-remote blocks, so never run it on the main loop.
+if options.auto_switch_input and vim.fn.executable("fcitx5-remote") == 1 then
+  vim.api.nvim_create_autocmd("InsertLeave", {
     callback = function()
-      local input_status = tonumber(vim.fn.system("fcitx5-remote"))
-      if input_status == 2 then
-        vim.fn.system("fcitx5-remote -c")
-      end
+      vim.system({ "fcitx5-remote" }, { text = true }, function(result)
+        if result.code == 0 and vim.trim(result.stdout) == "2" and vim.fn.mode() ~= "i" then
+          vim.system({ "fcitx5-remote", "-c" })
+        end
+      end)
     end,
   })
 end
@@ -163,7 +145,10 @@ end
 if options.auto_restore_cursor_position then
   vim.api.nvim_create_autocmd("BufReadPost", {
     pattern = { "*" },
-    callback = function()
+    callback = function(event)
+      if vim.bo[event.buf].filetype == "gitcommit" then
+        return
+      end
       if vim.fn.line("'\"") > 0 and vim.fn.line("'\"") <= vim.fn.line("$") then
         vim.fn.setpos(".", vim.fn.getpos("'\""))
         -- how do I center the buffer in a sane way??
@@ -184,11 +169,17 @@ if options.auto_remove_new_lines_comment then
   })
 end
 
--- auto remove blank
-vim.api.nvim_create_autocmd({ "BufWrite", "BufRead" }, {
-  pattern = { "*" },
-  command = [[silent! %s/\s\+$//ge]],
-  nested = true,
+-- Strip trailing whitespace before the buffer is written.
+vim.api.nvim_create_autocmd("BufWritePre", {
+  group = augroup("trim_whitespace"),
+  callback = function(event)
+    if vim.bo[event.buf].buftype ~= "" then
+      return
+    end
+    local view = vim.fn.winsaveview()
+    vim.cmd([[keeppatterns %s/\s\+$//e]])
+    vim.fn.winrestview(view)
+  end,
 })
 
 -- Persisted
@@ -222,14 +213,17 @@ vim.api.nvim_create_user_command("MakeDirectory", function()
   end
 end, { desc = "Create directory if it doesn't exist" })
 
--- line number column does not display cursorline
-vim.api.nvim_create_autocmd({ "FileType" }, {
+-- Global highlights. A colorscheme resets them. Scheduled so later ColorScheme hooks don't win.
+vim.api.nvim_create_autocmd("ColorScheme", {
+  group = augroup("transparent"),
   callback = function()
-    if options.transparent then
-      vim.api.nvim_set_hl(0, "NotifyBackground", { bg = "#000000" })
-    end
-    vim.api.nvim_set_hl(0, "Pmenu", { bg = "NONE" })
-    vim.api.nvim_set_hl(0, "CursorLineNr", { bg = "NONE" })
+    vim.schedule(function()
+      if options.transparent then
+        vim.api.nvim_set_hl(0, "NotifyBackground", { bg = "#000000" })
+      end
+      vim.api.nvim_set_hl(0, "Pmenu", { bg = "NONE" })
+      vim.api.nvim_set_hl(0, "CursorLineNr", { bg = "NONE" })
+    end)
   end,
 })
 
@@ -259,8 +253,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 -- 移除 markdown 文件的拼写检查，避免显示波浪线
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "markdown", "json" },
-  callback = function()
+  callback = function(event)
     vim.opt_local.spell = false
-    vim.diagnostic.enable(false)
+    vim.diagnostic.enable(false, { bufnr = event.buf })
   end,
 })
