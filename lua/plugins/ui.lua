@@ -96,6 +96,8 @@ return {
     }
 
       require("snacks").setup(opts)
+      -- Set after setup. A redraw before snacks is on the path errors in 'statuscolumn'.
+      vim.opt.statuscolumn = [[%!v:lua.require'snacks.statuscolumn'.get()]]
 
       -- snacks.dashboard.have_plugin only looks at lazy.nvim. Session restore
       -- (dashboard "s", and opening a project) stays hidden without this.
@@ -1181,16 +1183,14 @@ return {
   },
 
   {
-    name = "pack-ui",
-    "https://github.com/jtprogru/pack-ui.nvim",
-    cmd = { "PackStatus", "PackUpdate", "PackUpdateAll" },
-    keys = {
-      { "<leader>ps", "PackStatus", desc = "Plugins" },
-      { "<leader>pU", "PackUpdateAll", desc = "Update plugins" },
-    },
+    name = "packview",
+    "https://github.com/a1401358759/packview.nvim",
+    on = "start",
     config = function()
-      require("pack_ui").setup({
-        border = "rounded",
+      require("packview").setup({
+        provider = function()
+          return require("config.pack").reasons()
+        end,
       })
     end,
   },

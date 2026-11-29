@@ -13,7 +13,7 @@
       "src": "https://github.com/archie-judd/blink-cmp-words"
     },
     "blink-ripgrep.nvim": {
-      "rev": "f6d9fb8b939e7478899eb2762f6cbc78f12b8f0e",
+      "rev": "9fcf7d9e76efbcc0fb31417e1d9af5c271c05bfc",
       "src": "https://github.com/mikavilpas/blink-ripgrep.nvim"
     },
     "blink.cmp": {
@@ -30,11 +30,11 @@
       "src": "https://github.com/akinsho/bufferline.nvim"
     },
     "codecompanion": {
-      "rev": "f52f9cadc668620e6e95e5d5b59240535bf5474d",
+      "rev": "1b9e772afcd1ee182bf4046abb2dea00cf37a225",
       "src": "https://github.com/olimorris/codecompanion.nvim"
     },
     "codecompanion.nvim": {
-      "rev": "f52f9cadc668620e6e95e5d5b59240535bf5474d",
+      "rev": "1b9e772afcd1ee182bf4046abb2dea00cf37a225",
       "src": "https://github.com/olimorris/codecompanion.nvim"
     },
     "colorizer": {
@@ -66,11 +66,11 @@
       "src": "https://github.com/monaqa/dial.nvim"
     },
     "dropbar": {
-      "rev": "75df03973f3a06a85300bc8ca1f9f68e935cb78e",
+      "rev": "3b82a6fe9a3b600c7f897df90a562ff44f58f4f5",
       "src": "https://github.com/Bekaboo/dropbar.nvim"
     },
     "dropbar.nvim": {
-      "rev": "75df03973f3a06a85300bc8ca1f9f68e935cb78e",
+      "rev": "3b82a6fe9a3b600c7f897df90a562ff44f58f4f5",
       "src": "https://github.com/Bekaboo/dropbar.nvim"
     },
     "friendly-snippets": {
@@ -219,7 +219,7 @@
       "src": "https://github.com/nvim-neotest/nvim-nio"
     },
     "nvim-treesitter": {
-      "rev": "52773f0d13a0c11d0c3ef33c14ab6ecc1c17148b",
+      "rev": "2d797b8323dc163566f3d7db9e3511af3d5cb637",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -246,6 +246,10 @@
     "pack.nvim": {
       "rev": "37d0d1fb1fddb6514a34b5b2f99228b720fb5da9",
       "src": "https://github.com/igmrrf/pack.nvim"
+    },
+    "packview.nvim": {
+      "rev": "a240f2a20955b88a0f610fa560c43fed1fc6e52b",
+      "src": "https://github.com/a1401358759/packview.nvim"
     },
     "persistence": {
       "rev": "b20b2a7887bd39c1a356980b45e03250f3dce49c",
@@ -350,11 +354,11 @@
       "src": "https://github.com/folke/which-key.nvim"
     },
     "yazi": {
-      "rev": "299f3e4ea2855613b18b9b3495b93b96a1abd9b7",
+      "rev": "9aad4388073db5d8dd99a2570c22b4952e74cb04",
       "src": "https://github.com/mikavilpas/yazi.nvim"
     },
     "yazi.nvim": {
-      "rev": "299f3e4ea2855613b18b9b3495b93b96a1abd9b7",
+      "rev": "9aad4388073db5d8dd99a2570c22b4952e74cb04",
       "src": "https://github.com/mikavilpas/yazi.nvim"
     }
   }

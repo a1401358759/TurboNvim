@@ -196,6 +196,24 @@ function M.is_loaded(name)
   return loaded[name] == true
 end
 
+-- Load reasons for packview. `name` is the directory vim.pack uses.
+function M.reasons()
+  local rows = {}
+  for _, spec in ipairs(ordered) do
+    local why = spec.on
+      or (spec.event and "event")
+      or (spec.ft and "ft")
+      or (spec.cmd and "cmd")
+      or (spec.keys and "keys")
+      or (spec.colors and "color")
+      or ""
+    for _, name in ipairs(spec.plugins) do
+      rows[#rows + 1] = { name = name, loaded = loaded[name] == true, why = why, needs = spec.needs }
+    end
+  end
+  return rows
+end
+
 function M.loaded_count()
   local n = 0
   for _ in pairs(loaded) do
