@@ -121,6 +121,10 @@
       "rev": "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d",
       "src": "https://github.com/folke/lazydev.nvim"
     },
+    "lingua.nvim": {
+      "rev": "5b989ad36dad67a70d01dd0cc9ea9a053a4aeaf4",
+      "src": "https://github.com/a1401358759/lingua.nvim"
+    },
     "lint": {
       "rev": "6bf29b9dbdad60b38b489b23309c22ba6d4c915a",
       "src": "https://github.com/mfussenegger/nvim-lint"

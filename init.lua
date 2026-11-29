@@ -18,6 +18,9 @@ for _, name in ipairs({
   vim.g["loaded_" .. name] = 1
 end
 
+-- lingua's own keys overlap this config. The spec below sets the ones that fit.
+vim.g.lingua_no_maps = true
+
 require("config.options")
 require("config.autocmds")
 require("config.keymaps")

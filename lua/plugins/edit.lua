@@ -493,6 +493,33 @@ return {
   },
 
   {
+    name = "lingua",
+    "https://github.com/a1401358759/lingua.nvim",
+    on = "start",
+    keys = {
+      {
+        "<leader>tl",
+        function()
+          require("lingua").translate()
+        end,
+        mode = { "n", "x" },
+        desc = "Translate",
+      },
+      { "<leader>tw", "Lingua word", desc = "Translate word" },
+      { "<leader>tc", "Lingua config", desc = "Lingua config" },
+      { "<leader>tk", "Lingua key set", desc = "Lingua API key" },
+      { "<leader>tR", "Lingua! translate", desc = "Translate again" },
+      {
+        "<leader>ty",
+        function()
+          require("lingua").copy()
+        end,
+        desc = "Copy translation",
+      },
+    },
+  },
+
+  {
     name = "yazi",
     "https://github.com/mikavilpas/yazi.nvim",
     needs = { "plenary" },
