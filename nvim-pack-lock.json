@@ -13,7 +13,7 @@
       "src": "https://github.com/archie-judd/blink-cmp-words"
     },
     "blink-ripgrep.nvim": {
-      "rev": "9fcf7d9e76efbcc0fb31417e1d9af5c271c05bfc",
+      "rev": "ca16e33062d49bf68715453f7b87ffa9d01b2581",
       "src": "https://github.com/mikavilpas/blink-ripgrep.nvim"
     },
     "blink.cmp": {
@@ -30,11 +30,11 @@
       "src": "https://github.com/akinsho/bufferline.nvim"
     },
     "codecompanion": {
-      "rev": "1b9e772afcd1ee182bf4046abb2dea00cf37a225",
+      "rev": "999e4edfd1bd0ffa997c1975e28685d44ac15704",
       "src": "https://github.com/olimorris/codecompanion.nvim"
     },
     "codecompanion.nvim": {
-      "rev": "1b9e772afcd1ee182bf4046abb2dea00cf37a225",
+      "rev": "999e4edfd1bd0ffa997c1975e28685d44ac15704",
       "src": "https://github.com/olimorris/codecompanion.nvim"
     },
     "colorizer": {
@@ -78,11 +78,11 @@
       "src": "https://github.com/rafamadriz/friendly-snippets"
     },
     "gitsigns": {
-      "rev": "c0862d382a35b7b45757d8d151a6a634c09bf3ce",
+      "rev": "8ea60d7e3a4379bc1700231d4e5c8869175a6967",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "gitsigns.nvim": {
-      "rev": "c0862d382a35b7b45757d8d151a6a634c09bf3ce",
+      "rev": "8ea60d7e3a4379bc1700231d4e5c8869175a6967",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "glance": {
@@ -121,16 +121,12 @@
       "rev": "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d",
       "src": "https://github.com/folke/lazydev.nvim"
     },
-    "lingua.nvim": {
-      "rev": "5b989ad36dad67a70d01dd0cc9ea9a053a4aeaf4",
-      "src": "https://github.com/a1401358759/lingua.nvim"
-    },
     "lint": {
       "rev": "6bf29b9dbdad60b38b489b23309c22ba6d4c915a",
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "lspconfig": {
-      "rev": "7d22e678970d95d8d18494ec389c52b07111c53a",
+      "rev": "f3734e9e8c25ca94196296d53d3bc861057a1582",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "lualine": {
@@ -146,7 +142,7 @@
       "src": "https://github.com/Bilal2453/luvit-meta"
     },
     "markdown": {
-      "rev": "a67f826164c38c836fc6060f32b275c4c43317a7",
+      "rev": "54380ca2a56c2b4d87e6225bcbd4acc9e2411392",
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
     },
     "mason-lspconfig.nvim": {
@@ -215,7 +211,7 @@
       "src": "https://github.com/mfussenegger/nvim-lint"
     },
     "nvim-lspconfig": {
-      "rev": "7d22e678970d95d8d18494ec389c52b07111c53a",
+      "rev": "f3734e9e8c25ca94196296d53d3bc861057a1582",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-nio": {
@@ -223,7 +219,7 @@
       "src": "https://github.com/nvim-neotest/nvim-nio"
     },
     "nvim-treesitter": {
-      "rev": "2d797b8323dc163566f3d7db9e3511af3d5cb637",
+      "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -242,14 +238,6 @@
     "outline.nvim": {
       "rev": "6f95d46ff1d128fd4e6ec77f660caec6ad40a122",
       "src": "https://github.com/hedyhli/outline.nvim"
-    },
-    "pack-ui.nvim": {
-      "rev": "ba1684984424856a3df8dd62078915f2620b99da",
-      "src": "https://github.com/jtprogru/pack-ui.nvim"
-    },
-    "pack.nvim": {
-      "rev": "37d0d1fb1fddb6514a34b5b2f99228b720fb5da9",
-      "src": "https://github.com/igmrrf/pack.nvim"
     },
     "packview.nvim": {
       "rev": "a240f2a20955b88a0f610fa560c43fed1fc6e52b",
@@ -280,7 +268,7 @@
       "src": "https://github.com/HiPhish/rainbow-delimiters.nvim"
     },
     "render-markdown.nvim": {
-      "rev": "a67f826164c38c836fc6060f32b275c4c43317a7",
+      "rev": "54380ca2a56c2b4d87e6225bcbd4acc9e2411392",
       "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
     },
     "snacks": {
@@ -321,11 +309,11 @@
       "src": "https://github.com/folke/todo-comments.nvim"
     },
     "tokyonight": {
-      "rev": "cdc07ac78467a233fd62c493de29a17e0cf2b2b6",
+      "rev": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
       "src": "https://github.com/folke/tokyonight.nvim"
     },
     "tokyonight.nvim": {
-      "rev": "cdc07ac78467a233fd62c493de29a17e0cf2b2b6",
+      "rev": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
       "src": "https://github.com/folke/tokyonight.nvim"
     },
     "trouble.nvim": {
@@ -358,11 +346,11 @@
       "src": "https://github.com/folke/which-key.nvim"
     },
     "yazi": {
-      "rev": "9aad4388073db5d8dd99a2570c22b4952e74cb04",
+      "rev": "edb8d0563690b931fb9c3dfdee9d15c6b7a607a7",
       "src": "https://github.com/mikavilpas/yazi.nvim"
     },
     "yazi.nvim": {
-      "rev": "9aad4388073db5d8dd99a2570c22b4952e74cb04",
+      "rev": "edb8d0563690b931fb9c3dfdee9d15c6b7a607a7",
       "src": "https://github.com/mikavilpas/yazi.nvim"
     }
   }
