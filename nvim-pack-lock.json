@@ -13,7 +13,7 @@
       "src": "https://github.com/archie-judd/blink-cmp-words"
     },
     "blink-ripgrep.nvim": {
-      "rev": "82ba815a86875fec8b71c8ab9acc19cd5207f909",
+      "rev": "d4ab6e4b57223067322c164049176da7bd8ea282",
       "src": "https://github.com/mikavilpas/blink-ripgrep.nvim"
     },
     "blink.cmp": {
@@ -50,7 +50,7 @@
       "src": "https://github.com/rafamadriz/friendly-snippets"
     },
     "gitsigns.nvim": {
-      "rev": "c932f605baf74156ecfd2f6de4e498cdb815e310",
+      "rev": "18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "glance.nvim": {
@@ -167,7 +167,7 @@
       "src": "https://github.com/hedyhli/outline.nvim"
     },
     "packview.nvim": {
-      "rev": "a240f2a20955b88a0f610fa560c43fed1fc6e52b",
+      "rev": "547bf322b1a6a8d36cb3451fa93c58bc301adddc",
       "src": "https://github.com/a1401358759/packview.nvim"
     },
     "persistence.nvim": {
