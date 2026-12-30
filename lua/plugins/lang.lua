@@ -322,6 +322,12 @@ return {
             vim.wo.foldexpr = "0"
             return
           end
+
+          local lang = vim.treesitter.language.get_lang(vim.bo[ev.buf].filetype)
+          if lang then
+            nvim_treesitter.update(lang):pwait()
+          end
+
           vim.treesitter.start()
         end,
       })
